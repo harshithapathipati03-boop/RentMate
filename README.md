@@ -1,17 +1,20 @@
 
 # RentMate – Shared Accommodation & Expense Manager
 
-RentMate is a MERN stack web application designed to help people living together manage shared accommodation expenses, split bills, track payments, and monitor settlements.
+## 1. Project Overview
 
-The application provides a centralized platform where accommodation members can manage expenses and keep track of who paid and who owes money.
+RentMate is a full-stack MERN application designed to help people living together manage shared accommodation expenses, split bills, track payments, and monitor settlements through a centralized dashboard.
 
-## Features
+The application allows users to create or join shared accommodations, record shared expenses, divide costs among members, and track settlements.
 
-### Authentication
+## 2. Features and Functionality
+
+### User Authentication
 - User registration and login.
 - JWT-based authentication.
 - Password hashing using bcrypt.
 - Protected backend API routes.
+- Input validation and error handling.
 
 ### Accommodation Management
 - Create shared accommodations.
@@ -23,26 +26,26 @@ The application provides a centralized platform where accommodation members can 
 - Add, view, edit, and delete shared expenses.
 - Split expenses among accommodation members.
 - Track the member who paid for an expense.
-- Categorize and monitor expenses.
+- Organize expenses by category.
 
 ### Settlement Management
 - Record payments between accommodation members.
 - View settlement records.
-- Track payments and shared financial responsibilities.
+- Track shared financial responsibilities.
 
 ### Dashboard and Analytics
 - Dashboard with expense summaries.
 - View accommodation expense information.
 - Monitor shared spending and financial activity.
 
-### Security and Validation
-- Input validation on backend requests.
-- Password length validation.
-- Role-based access control.
+### Security
+- JWT authentication middleware.
+- bcrypt password hashing.
+- Backend input validation.
+- Role-based authorization.
 - Authenticated payer validation when creating expenses and settlements.
-- Error handling for invalid requests and unauthorized actions.
 
-## Technology Stack
+## 3. Technology Stack
 
 | Layer | Technologies |
 |---|---|
@@ -53,9 +56,9 @@ The application provides a centralized platform where accommodation members can 
 | Authentication | JWT |
 | Password Security | bcrypt |
 | API Communication | Axios |
-| Version Control | Git, GitHub |
+| Version Control | Git and GitHub |
 
-## Application Architecture
+## 4. Application Architecture
 
 RentMate follows a client-server architecture using the MERN stack.
 
@@ -63,19 +66,45 @@ RentMate follows a client-server architecture using the MERN stack.
 
 React Frontend → Axios → Express REST APIs → Controllers → Mongoose Models → MongoDB
 
-### Main Components
+### Architecture Components
 
-- **React.js:** Provides the user interface and handles frontend interactions.
-- **Axios:** Sends HTTP requests from the frontend to the backend.
-- **Node.js:** Runs the backend application.
-- **Express.js:** Handles API routes, middleware, and server-side application logic.
-- **Controllers:** Process requests and implement application functionality.
-- **MongoDB:** Stores user, accommodation, expense, and settlement information.
-- **Mongoose:** Defines database models and performs database operations.
-- **JWT:** Protects authenticated API endpoints.
-- **bcrypt:** Hashes passwords before storing them in the database.
+**Frontend – React.js**
+- Provides the user interface.
+- Handles user interactions and application navigation.
+- Communicates with backend APIs using Axios.
 
-## Project Structure
+**Backend – Node.js and Express.js**
+- Handles incoming HTTP requests.
+- Provides REST API endpoints.
+- Processes business logic through controllers.
+- Uses middleware for authentication and authorization.
+
+**Database – MongoDB**
+- Stores user information.
+- Stores accommodation and membership information.
+- Stores expense and settlement records.
+
+**Mongoose**
+- Defines database schemas and models.
+- Performs database operations.
+- Supports relationships between application records.
+
+**Authentication and Security**
+- JWT verifies authenticated users.
+- bcrypt hashes passwords before database storage.
+- Middleware protects authorized API operations.
+
+### Main Application Flow
+
+1. A user interacts with the React frontend.
+2. Axios sends an HTTP request to the Express backend.
+3. Authentication middleware verifies protected requests.
+4. Controllers validate the request and process application logic.
+5. Mongoose communicates with MongoDB.
+6. The backend returns a response to the frontend.
+7. React updates the user interface.
+
+## 5. Project Structure
 
 ```text
 RentMate/
@@ -105,34 +134,31 @@ RentMate/
 └── ...
 ```
 
-## Installation and Setup
+## 6. Installation and Setup
 
 ### Prerequisites
 
-Install the following before running the application:
-
+Install the following:
 - Node.js
 - npm
 - MongoDB
 - Git
 
-### 1. Clone the Repository
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/harshithapathipati03-boop/RentMate.git
 cd RentMate
 ```
 
-### 2. Backend Setup
-
-Open a terminal and run:
+### Step 2: Backend Setup
 
 ```bash
 cd server
 npm install
 ```
 
-Create a `.env` file inside the `server` directory and configure the environment variables required by the backend application.
+Create a `.env` file inside the `server` directory and configure the environment variables required by the backend configuration.
 
 Do not upload `.env` files, database credentials, JWT secrets, or other private information to GitHub.
 
@@ -142,9 +168,9 @@ Start the backend:
 npm run dev
 ```
 
-### 3. Frontend Setup
+### Step 3: Frontend Setup
 
-Open a second terminal:
+Open another terminal:
 
 ```bash
 cd client
@@ -154,23 +180,33 @@ npm run dev
 
 Open the local URL displayed by Vite in your browser.
 
-## Role-Based Permissions
+## 7. Running the Application
+
+1. Ensure MongoDB is running and accessible using the configured database connection.
+2. Start the backend server from the `server` directory.
+3. Start the frontend development server from the `client` directory.
+4. Open the Vite URL in a browser.
+5. Register a user or log in.
+6. Create an accommodation or join one using an invite code.
+7. Add expenses and record settlements.
+
+## 8. Role-Based Permissions
 
 RentMate supports three accommodation member roles.
 
 | Role | Permissions |
 |---|---|
 | OWNER | Can manage accommodation expenses and settlements, including owner-level expense and settlement operations. |
-| EDITOR | Can create expenses, manage their own expenses, and create settlements. |
+| EDITOR | Can create expenses, edit or delete their own expenses, and create settlements. |
 | VIEWER | Can view expenses and settlements but cannot create, edit, or delete them. |
 
-Backend authorization checks are used to restrict operations based on the authenticated user's role and permissions.
+Backend authorization checks enforce permissions for protected operations.
 
-## Testing and Verification
+## 9. Testing and Debugging
 
 The application was manually tested during development.
 
-The verification work included:
+### Testing Activities
 
 - User registration and login.
 - Authentication and protected API access.
@@ -181,75 +217,119 @@ The verification work included:
 - Password validation for short passwords.
 - Payer validation when creating expenses and settlements.
 - JavaScript syntax checks on updated backend controllers.
-- Git whitespace and diff checks.
+- Git diff and whitespace checks.
+
+### Validation
+
+Updated backend controller files were checked for JavaScript syntax errors.
+
+Git checks were performed to identify whitespace and patch issues.
+
+Main application workflows were manually exercised during development.
 
 Automated backend test coverage has not yet been implemented.
 
-## Application Screenshots
+## 10. Application Screenshots and Demonstration
 
-The `screenshots/` directory contains screenshots of the RentMate application.
+Screenshots of the RentMate application are available in the `screenshots/` directory.
 
-These screenshots demonstrate the application's main interfaces, including registration, login, dashboard, accommodation management, expenses, settlements, and analytics.
+The screenshots demonstrate the main application interfaces, including:
 
-## Code0 AI Development Experience
+- User registration.
+- User login.
+- Dashboard.
+- Accommodation management.
+- Expense management.
+- Settlement management.
+- Analytics.
 
-The Code0 VS Code extension was used during development to assist with code review, debugging, and implementation improvements.
+The screenshots are included in the public GitHub repository.
 
-The following activities were documented in `CODE0_ACTIVITY_LOG.md`.
+## 11. Code0 AI Development Experience
+
+The Code0 VS Code extension was used during development to assist with application understanding, code review, debugging, and implementation improvements.
+
+Four development activities were documented in `CODE0_ACTIVITY_LOG.md`.
 
 ### Activity 1: Backend Architecture and Security Review
 
-Reviewed the backend structure, Express routes, MongoDB models, JWT authentication, bcrypt password hashing, and role-based permissions.
+**Task:** Review the backend architecture, Express routes, MongoDB models, JWT authentication, bcrypt password hashing, and role-based permissions.
 
-**Outcome:** Identified areas for security and validation improvements.
+**How Code0 helped:** Assisted in examining the backend structure and identifying areas for improvement.
+
+**Independent verification:** Reviewed the existing backend files and evaluated the suggested findings.
+
+**Outcome:** Identified security and validation improvements.
 
 ### Activity 2: Password Validation
 
-Improved registration validation to reject passwords shorter than eight characters before bcrypt hashing.
+**Task:** Improve registration validation to reject passwords shorter than eight characters.
 
-**Verification:** Reviewed the updated controller, ran a JavaScript syntax check, and manually tested short-password rejection.
+**How Code0 helped:** Assisted with reviewing the registration controller and implementing password validation before bcrypt hashing.
+
+**Independent verification:** Inspected the updated controller, ran a JavaScript syntax check, and manually tested short-password rejection.
+
+**Outcome:** Registration now rejects passwords shorter than eight characters.
 
 ### Activity 3: Expense and Settlement Security Review
 
-Reviewed expense and settlement controllers for payer validation, split handling, monetary validation, and transaction consistency.
+**Task:** Review expense and settlement controllers for payer validation, expense split handling, monetary validation, and transaction consistency.
 
-**Outcome:** Identified potential improvements in transaction validation and auditability.
+**How Code0 helped:** Assisted in examining transaction-related backend logic and identifying potential improvements.
+
+**Independent verification:** Reviewed the controller logic and checked the suggested changes against the existing implementation.
+
+**Outcome:** Identified areas for improved transaction validation and auditability.
 
 ### Activity 4: Payer Attribution Protection
 
-Added backend validation to ensure that the authenticated user must be the payer when creating an expense or settlement.
+**Task:** Ensure that the authenticated user must be the payer when creating an expense or settlement.
 
-**Verification:** Reviewed the updated controller logic and ran JavaScript syntax checks and Git diff checks.
+**How Code0 helped:** Assisted in reviewing and implementing backend payer validation.
 
-### Independent Verification
+**Independent verification:** Inspected the updated expense and settlement controllers, ran JavaScript syntax checks, and performed Git diff checks.
 
-AI-generated suggestions were reviewed before implementation. Changes were checked through code inspection, syntax validation, Git checks, and manual application testing.
+**Outcome:** Backend validation now prevents users from creating expenses or settlements on behalf of another payer.
 
-The developer reviewed the implementation and remains responsible for understanding and validating the application.
+### Independent Understanding and Verification
 
-## Known Limitations and Future Improvements
+AI assistance was used as a development support tool, not as a replacement for understanding the implementation.
 
-- Automated backend test coverage can be expanded.
-- Expense and settlement records could include a more complete audit history.
-- Pagination can be added to transaction listing endpoints.
-- Member role management can be extended with APIs for changing roles and removing members.
-- Additional validation can be added for duplicate expense split members and monetary precision.
-- Rate limiting and more restrictive CORS configuration can further improve security.
+Suggested changes were reviewed before being applied. The updated code was inspected and checked using syntax validation, Git checks, and manual application testing.
 
-## GitHub Repository
+The developer is responsible for understanding, validating, and explaining the implementation.
 
-[RentMate – GitHub Repository](https://github.com/harshithapathipati03-boop/RentMate)
+## 12. Known Limitations and Future Improvements
 
-## Future Enhancements
+The following areas can be improved in future versions:
 
-- Automated backend and frontend testing.
-- Improved transaction history and audit tracking.
+- Automated backend and frontend test coverage.
+- More complete expense and settlement audit history.
+- Pagination for transaction listing.
+- APIs for changing member roles and removing members.
+- Additional validation for duplicate expense split members and monetary precision.
+- Rate limiting and more restrictive CORS configuration.
+- Improved transaction history and reporting.
+
+## 13. GitHub Repository
+
+**Public Repository:**
+
+https://github.com/harshithapathipati03-boop/RentMate
+
+## 14. Future Enhancements
+
+- Automated testing for backend APIs and frontend workflows.
+- Enhanced transaction history and audit tracking.
 - Member role management.
 - Pagination and filtering for expenses and settlements.
-- Enhanced security and performance.
+- Improved security and performance.
+- Additional dashboard analytics.
 
-## AI-Assisted Development
+## 15. AI-Assisted Development
 
-AI tools, including the Code0 VS Code extension, were used as development support for reviewing code, identifying issues, debugging, and improving selected application features.
+AI tools, including the Code0 VS Code extension, were used to support code review, debugging, application understanding, and selected implementation improvements.
 
-All suggested changes were reviewed, and implementation and verification decisions were made during development.
+Code0 activities and independent verification steps are documented in this README and in `CODE0_ACTIVITY_LOG.md`.
+
+All suggested changes were reviewed, and the final implementation was checked through code inspection, syntax validation, Git checks, and manual testing.
