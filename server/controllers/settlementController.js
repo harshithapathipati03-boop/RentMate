@@ -80,6 +80,13 @@ export const createSettlement = async (req, res) => {
     const paidById = getIdString(paidBy);
     const receivedById = getIdString(receivedBy);
 
+    if (paidById !== userId.toString()) {
+      throw createHttpError(
+        403,
+        'You can only create settlements paid by yourself'
+      );
+    }
+
     if (paidById === receivedById) {
       throw createHttpError(400, 'Payer and receiver must be different users');
     }

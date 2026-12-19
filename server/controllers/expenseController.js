@@ -221,6 +221,10 @@ export const createExpense = async (req, res) => {
     const body = req.body || {};
     const expenseData = validateExpenseData(body, null, accommodation);
 
+    if (expenseData.paidBy !== req.user.id.toString()) {
+      throw createError(403, 'You can only create expenses paid by yourself');
+    }
+
     const expense = new Expense({
       ...expenseData,
       accommodation: accommodation._id,
