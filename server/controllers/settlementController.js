@@ -49,6 +49,7 @@ const handleError = (res, error, action) => {
 export const createSettlement = async (req, res) => {
   try {
     const userId = req.user?.id;
+
     if (!userId) {
       throw createHttpError(401, 'Authentication is required');
     }
@@ -57,6 +58,11 @@ export const createSettlement = async (req, res) => {
       req.params.accommodationId,
       userId
     );
+
+    // VIEWER members are not allowed to create settlements.
+    if (member.role === 'VIEWER') {
+      throw createHttpError(403, 'Viewers cannot create settlements');
+    }
 
     const { paidBy, receivedBy, amount, paymentDate, note } = req.body ?? {};
 
@@ -83,22 +89,38 @@ export const createSettlement = async (req, res) => {
     );
 
     if (!accommodationMemberIds.has(paidById)) {
-      throw createHttpError(400, 'The payer must be a member of this accommodation');
+      throw createHttpError(
+        400,
+        'The payer must be a member of this accommodation'
+      );
     }
 
     if (!accommodationMemberIds.has(receivedById)) {
-      throw createHttpError(400, 'The receiver must be a member of this accommodation');
+      throw createHttpError(
+        400,
+        'The receiver must be a member of this accommodation'
+      );
     }
 
-    if (typeof amount !== 'number' || !Number.isFinite(amount) || amount < 0.01) {
-      throw createHttpError(400, 'Amount must be a number greater than or equal to 0.01');
+    if (
+      typeof amount !== 'number' ||
+      !Number.isFinite(amount) ||
+      amount < 0.01
+    ) {
+      throw createHttpError(
+        400,
+        'Amount must be a number greater than or equal to 0.01'
+      );
     }
 
     if (note !== undefined && note !== null && typeof note !== 'string') {
       throw createHttpError(400, 'Note must be a string');
     }
 
-    if (paymentDate !== undefined && Number.isNaN(Date.parse(paymentDate))) {
+    if (
+      paymentDate !== undefined &&
+      Number.isNaN(Date.parse(paymentDate))
+    ) {
       throw createHttpError(400, 'Payment date must be a valid date');
     }
 
@@ -125,6 +147,7 @@ export const createSettlement = async (req, res) => {
 export const getAccommodationSettlements = async (req, res) => {
   try {
     const userId = req.user?.id;
+
     if (!userId) {
       throw createHttpError(401, 'Authentication is required');
     }
@@ -150,6 +173,7 @@ export const getAccommodationSettlements = async (req, res) => {
 export const deleteSettlement = async (req, res) => {
   try {
     const userId = req.user?.id;
+
     if (!userId) {
       throw createHttpError(401, 'Authentication is required');
     }
@@ -169,18 +193,25 @@ export const deleteSettlement = async (req, res) => {
     });
 
     if (!settlement) {
-      throw createHttpError(404, 'Settlement not found in this accommodation');
+      throw createHttpError(
+        404,
+        'Settlement not found in this accommodation'
+      );
     }
 
-    // Settlement has no createdBy field, so only OWNER deletion can be checked.
-    // Add a createdBy User reference to the model to also authorize its creator.
+    // Only OWNER members can delete settlements.
     if (member.role !== 'OWNER') {
-      throw createHttpError(403, 'Only an accommodation OWNER can delete this settlement');
+      throw createHttpError(
+        403,
+        'Only an accommodation OWNER can delete this settlement'
+      );
     }
 
     await settlement.deleteOne();
 
-    return res.status(200).json({ message: 'Settlement deleted successfully' });
+    return res.status(200).json({
+      message: 'Settlement deleted successfully',
+    });
   } catch (error) {
     return handleError(res, error, 'deleting settlement');
   }
